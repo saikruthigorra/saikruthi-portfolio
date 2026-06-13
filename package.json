@@ -1,0 +1,14 @@
+{
+  "name": "saikruthi-portfolio",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Tailwind CSS build pipeline for Saikruthi Gorra Spring Boot portfolio.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/main/resources/static/css/input.css -o ./src/main/resources/static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/main/resources/static/css/input.css -o ./src/main/resources/static/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "0.5.11",
+    "tailwindcss": "3.4.19"
+  }
+}

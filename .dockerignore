@@ -1,0 +1,10 @@
+target
+node_modules
+.npm
+node
+.git
+.gitignore
+.env
+.env.*
+*.zip
+README.md
