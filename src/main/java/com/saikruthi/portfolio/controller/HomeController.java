@@ -1,7 +1,9 @@
 package com.saikruthi.portfolio.controller;
 
+import com.saikruthi.portfolio.model.PortfolioContent;
+import com.saikruthi.portfolio.service.ExperienceService;
+import com.saikruthi.portfolio.service.PortfolioContentService;
 import com.saikruthi.portfolio.service.ProjectService;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,22 +12,24 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class HomeController {
 
     private final ProjectService projectService;
-    private final String linkedInUrl;
-    private final String githubUrl;
+    private final ExperienceService experienceService;
+    private final PortfolioContentService portfolioContentService;
 
     public HomeController(ProjectService projectService,
-                          @Value("${portfolio.linkedin-url:https://www.linkedin.com/in/saikruthi-gorra/}") String linkedInUrl,
-                          @Value("${portfolio.github-url:https://github.com/saikruthi-gorra}") String githubUrl) {
+                          ExperienceService experienceService,
+                          PortfolioContentService portfolioContentService) {
         this.projectService = projectService;
-        this.linkedInUrl = linkedInUrl;
-        this.githubUrl = githubUrl;
+        this.experienceService = experienceService;
+        this.portfolioContentService = portfolioContentService;
     }
 
     @GetMapping("/")
     public String index(Model model) {
+        PortfolioContent content = portfolioContentService.getContent();
         model.addAttribute("projects", projectService.findAllProjects());
-        model.addAttribute("linkedInUrl", linkedInUrl);
-        model.addAttribute("githubUrl", githubUrl);
+        model.addAttribute("experiences", experienceService.findAllExperiences());
+        model.addAttribute("content", content);
+        model.addAttribute("skills", content.getSkillsList());
         return "index";
     }
 }

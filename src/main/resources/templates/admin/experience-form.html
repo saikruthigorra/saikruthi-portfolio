@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title th:text="${formTitle} + ' | Saikruthi Gorra Admin'">Experience Form | Saikruthi Gorra Admin</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css">
+</head>
+<body class="admin-shell">
+<header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-4xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <a th:href="@{/admin/experiences}" class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600 text-sm font-black text-white shadow-glow">SG</span>
+            <div>
+                <p class="text-sm font-black text-slate-950">Portfolio Admin</p>
+                <p class="text-xs font-semibold text-slate-500">Experience Editor</p>
+            </div>
+        </a>
+        <div class="flex flex-wrap items-center gap-3">
+            <a th:href="@{/admin/content}" class="btn-secondary px-5 py-2.5">Website Content</a>
+            <a th:href="@{/admin/projects}" class="btn-secondary px-5 py-2.5">Projects</a>
+            <form th:action="@{/logout}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" class="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">Logout</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main class="mx-auto max-w-4xl px-6 py-10 lg:px-8">
+    <a th:href="@{/admin/experiences}" class="inline-flex text-sm font-black text-indigo-700 transition hover:text-indigo-900">← Back to experiences</a>
+
+    <section class="card mt-6 p-8">
+        <div>
+            <p class="section-kicker">Experience CRUD</p>
+            <h1 class="mt-5 text-4xl font-black tracking-tight text-slate-950" th:text="${formTitle}">Add Experience</h1>
+            <p class="mt-3 text-slate-600">Add internships, teaching roles, freelance work, campus leadership, practical training, or any experience that improves your career profile.</p>
+        </div>
+
+        <form th:action="${experience.id == null} ? @{/admin/experiences} : @{/admin/experiences/{id}(id=${experience.id})}"
+              th:object="${experience}"
+              method="post"
+              class="mt-8 grid gap-6">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <div>
+                <label for="role" class="admin-label">Role / Title</label>
+                <input id="role" type="text" th:field="*{role}" class="admin-input" placeholder="Java Developer Intern / Coding Instructor / Freelance Developer" maxlength="140" required>
+                <p th:if="${#fields.hasErrors('role')}" th:errors="*{role}" class="admin-error">Role error</p>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2">
+                <div>
+                    <label for="organization" class="admin-label">Organization / Company</label>
+                    <input id="organization" type="text" th:field="*{organization}" class="admin-input" placeholder="Company, institute, club, client, or self-directed project" maxlength="180" required>
+                    <p th:if="${#fields.hasErrors('organization')}" th:errors="*{organization}" class="admin-error">Organization error</p>
+                </div>
+
+                <div>
+                    <label for="location" class="admin-label">Location</label>
+                    <input id="location" type="text" th:field="*{location}" class="admin-input" placeholder="Hyderabad, Remote, etc." maxlength="120">
+                    <p th:if="${#fields.hasErrors('location')}" th:errors="*{location}" class="admin-error">Location error</p>
+                </div>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-3">
+                <div>
+                    <label for="experienceType" class="admin-label">Type</label>
+                    <input id="experienceType" type="text" th:field="*{experienceType}" class="admin-input" placeholder="Internship / Teaching / Freelance" maxlength="80" required>
+                    <p th:if="${#fields.hasErrors('experienceType')}" th:errors="*{experienceType}" class="admin-error">Type error</p>
+                </div>
+
+                <div>
+                    <label for="period" class="admin-label">Period</label>
+                    <input id="period" type="text" th:field="*{period}" class="admin-input" placeholder="Jan 2026 - Present" maxlength="80" required>
+                    <p th:if="${#fields.hasErrors('period')}" th:errors="*{period}" class="admin-error">Period error</p>
+                </div>
+
+                <div>
+                    <label for="displayOrder" class="admin-label">Display Order</label>
+                    <input id="displayOrder" type="number" th:field="*{displayOrder}" class="admin-input" min="0" max="999" required>
+                    <p th:if="${#fields.hasErrors('displayOrder')}" th:errors="*{displayOrder}" class="admin-error">Display order error</p>
+                </div>
+            </div>
+
+            <div>
+                <label for="summary" class="admin-label">Short Summary</label>
+                <textarea id="summary" th:field="*{summary}" rows="4" class="admin-input" placeholder="Write 2-3 impressive lines about what you did and what skills it shows." maxlength="900" required></textarea>
+                <p th:if="${#fields.hasErrors('summary')}" th:errors="*{summary}" class="admin-error">Summary error</p>
+            </div>
+
+            <div>
+                <label for="highlights" class="admin-label">Highlights / Achievements</label>
+                <textarea id="highlights" th:field="*{highlights}" rows="7" class="admin-input" placeholder="Write each point on a new line. Example:&#10;Built REST APIs using Spring Boot.&#10;Improved SQL query understanding through practical tasks.&#10;Collaborated with team members and documented features." maxlength="1500" required></textarea>
+                <p class="mt-2 text-xs font-semibold text-slate-500">Each new line becomes a bullet point on the public website.</p>
+                <p th:if="${#fields.hasErrors('highlights')}" th:errors="*{highlights}" class="admin-error">Highlights error</p>
+            </div>
+
+            <div class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
+                <a th:href="@{/admin/experiences}" class="btn-secondary">Cancel</a>
+                <button type="submit" class="btn-primary" th:text="${submitLabel}">Save experience</button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

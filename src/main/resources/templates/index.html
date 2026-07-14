@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Saikruthi Gorra - Java Full-Stack Developer and Educator portfolio.">
-    <title>Saikruthi Gorra | Java Full-Stack Developer &amp; Educator</title>
+    <meta name="description" th:content="${content.ownerName} + ' - Java Full-Stack Developer portfolio.'" content="Saikruthi Gorra - Java Full-Stack Developer portfolio.">
+    <title th:text="${content.ownerName} + ' | Portfolio'">Saikruthi Gorra | Portfolio</title>
     <script th:src="@{/js/animations.js}" src="/js/animations.js"></script>
     <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css">
 </head>
@@ -12,8 +12,8 @@
 <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/95 backdrop-blur">
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8" aria-label="Main navigation">
         <a href="#home" class="flex items-center gap-3 text-white">
-            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600 text-sm font-black shadow-glow">SG</span>
-            <span class="text-sm font-bold tracking-wide">Saikruthi Gorra</span>
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600 text-sm font-black shadow-glow" th:text="${content.ownerInitials}">SG</span>
+            <span class="text-sm font-bold tracking-wide" th:text="${content.ownerName}">Saikruthi Gorra</span>
         </a>
         <div class="hidden items-center gap-8 text-sm font-semibold text-slate-300 md:flex">
             <a href="#projects" class="transition hover:text-white">Projects</a>
@@ -32,18 +32,18 @@
         <div class="absolute left-1/2 top-0 -z-10 h-[32rem] w-[32rem] -translate-x-1/2 animate-pulse-soft rounded-full bg-indigo-600/25 blur-3xl"></div>
         <div class="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-32">
             <div class="flex flex-col justify-center">
-                <div class="animate-enter mb-7 inline-flex w-fit items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.26em] text-indigo-200">
-                    Java Full-Stack Developer &amp; Educator
+                <div class="animate-enter mb-7 inline-flex w-fit items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.26em] text-indigo-200" th:text="${content.heroBadge}">
+                    Java Full-Stack Developer | B.Tech IT Student
                 </div>
-                <h1 class="animate-enter animate-enter-delay-1 max-w-4xl text-5xl font-black tracking-tight text-white sm:text-6xl lg:text-7xl">
-                    Bridging the gap between <span class="animate-gradient-text">clean code</span> and scalable business logic.
+                <h1 class="animate-enter animate-enter-delay-1 max-w-4xl text-5xl font-black tracking-tight text-white sm:text-6xl lg:text-7xl" th:text="${content.heroHeading}">
+                    I build secure Spring Boot applications that solve real business problems.
                 </h1>
-                <p class="animate-enter animate-enter-delay-2 mt-7 max-w-2xl text-lg leading-8 text-slate-300">
-                    I build robust Spring Boot applications, mentor aspiring developers, and translate real-world business needs into maintainable backend systems and elegant user experiences.
+                <p class="animate-enter animate-enter-delay-2 mt-7 max-w-2xl text-lg leading-8 text-slate-300" th:text="${content.heroDescription}">
+                    A career-focused portfolio showcasing hands-on Java, Spring Boot, REST APIs, SQL, and data-structures fundamentals.
                 </p>
                 <div class="animate-enter animate-enter-delay-3 mt-10 flex flex-col gap-4 sm:flex-row">
-                    <a th:href="${linkedInUrl}" target="_blank" rel="noreferrer" class="btn-primary">Message me on LinkedIn</a>
-                    <a th:href="${githubUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white/15 focus:outline-none focus:ring-4 focus:ring-indigo-300/30">View Code on GitHub</a>
+                    <a th:href="${content.primaryButtonUrl}" th:text="${content.primaryButtonText}" target="_blank" rel="noreferrer" class="btn-primary">Message me on LinkedIn</a>
+                    <a th:href="${content.secondaryButtonUrl}" th:text="${content.secondaryButtonText}" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white/15 focus:outline-none focus:ring-4 focus:ring-indigo-300/30">View Code on GitHub</a>
                 </div>
             </div>
 
@@ -53,29 +53,29 @@
                     <div class="rounded-3xl bg-white p-6 text-slate-900">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-5">
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-[0.22em] text-indigo-600">Portfolio Snapshot</p>
-                                <h2 class="mt-2 text-2xl font-black">Saikruthi Gorra</h2>
+                                <p class="text-xs font-bold uppercase tracking-[0.22em] text-indigo-600" th:text="${content.snapshotLabel}">Career Snapshot</p>
+                                <h2 class="mt-2 text-2xl font-black" th:text="${content.snapshotTitle}">Saikruthi Gorra</h2>
                             </div>
-                            <div class="rounded-2xl bg-slate-950 px-4 py-2 text-xs font-bold text-white">Spring Boot</div>
+                            <div class="rounded-2xl bg-slate-950 px-4 py-2 text-xs font-bold text-white" th:text="${content.snapshotBadge}">Spring Boot</div>
                         </div>
                         <div class="mt-6 grid gap-4">
                             <div class="rounded-2xl border border-slate-200 p-5">
-                                <p class="text-sm font-bold text-slate-500">Primary Focus</p>
-                                <p class="mt-2 text-lg font-black text-slate-950">Java, REST APIs, SQL, Scalable MVC</p>
+                                <p class="text-sm font-bold text-slate-500" th:text="${content.primaryFocusLabel}">Primary Focus</p>
+                                <p class="mt-2 text-lg font-black text-slate-950" th:text="${content.primaryFocusText}">Java, REST APIs, SQL, MVC Architecture</p>
                             </div>
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="rounded-2xl bg-indigo-50 p-5">
-                                    <p class="text-3xl font-black text-indigo-700">30+</p>
-                                    <p class="mt-1 text-sm font-semibold text-slate-600">Students mentored</p>
+                                    <p class="text-3xl font-black text-indigo-700" th:text="${content.metricOneValue}">30+</p>
+                                    <p class="mt-1 text-sm font-semibold text-slate-600" th:text="${content.metricOneLabel}">Students mentored</p>
                                 </div>
                                 <div class="rounded-2xl bg-slate-100 p-5">
-                                    <p class="text-3xl font-black text-slate-950">8.2</p>
-                                    <p class="mt-1 text-sm font-semibold text-slate-600">B.Tech CGPA</p>
+                                    <p class="text-3xl font-black text-slate-950" th:text="${content.metricTwoValue}">8.2</p>
+                                    <p class="mt-1 text-sm font-semibold text-slate-600" th:text="${content.metricTwoLabel}">B.Tech CGPA</p>
                                 </div>
                             </div>
                             <div class="rounded-2xl bg-slate-950 p-5 text-white">
-                                <p class="text-sm font-bold text-indigo-200">Builder mindset</p>
-                                <p class="mt-2 text-sm leading-6 text-slate-300">Clean architecture, validation, security-first admin tooling, and business-ready portfolio presentation.</p>
+                                <p class="text-sm font-bold text-indigo-200" th:text="${content.builderMindsetTitle}">Growth mindset</p>
+                                <p class="mt-2 text-sm leading-6 text-slate-300" th:text="${content.builderMindsetDescription}">Clean code, consistent practice, strong fundamentals, and clear communication.</p>
                             </div>
                         </div>
                     </div>
@@ -86,9 +86,9 @@
 
     <section id="projects" class="reveal mx-auto max-w-7xl px-6 py-24 lg:px-8" data-reveal>
         <div class="mx-auto max-w-3xl text-center">
-            <span class="section-kicker">Dynamic Project Portfolio</span>
-            <h2 class="mt-6 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">Database-backed work, rendered live.</h2>
-            <p class="mt-5 text-lg leading-8 text-slate-600">
+            <span class="section-kicker" th:text="${content.projectsKicker}">Dynamic Project Portfolio</span>
+            <h2 class="mt-6 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl" th:text="${content.projectsHeading}">Practical projects with backend depth.</h2>
+            <p class="mt-5 text-lg leading-8 text-slate-600" th:text="${content.projectsDescription}">
                 Projects below are loaded from MySQL through Spring Data JPA and managed through the protected admin dashboard.
             </p>
         </div>
@@ -116,36 +116,39 @@
     </section>
 
     <section id="experience" class="reveal bg-white py-24" data-reveal>
-        <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
-            <div>
-                <span class="section-kicker">Professional Experience</span>
-                <h2 class="mt-6 text-4xl font-black tracking-tight text-slate-950">Educator with engineering discipline.</h2>
-                <p class="mt-5 text-lg leading-8 text-slate-600">
-                    Teaching strengthens architecture thinking: every concept must be clear, practical, and repeatable.
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="mx-auto max-w-3xl text-center">
+                <span class="section-kicker" th:text="${content.experienceKicker}">Professional Experience</span>
+                <h2 class="mt-6 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl" th:text="${content.experienceHeading}">Experience that strengthened my engineering fundamentals.</h2>
+                <p class="mt-5 text-lg leading-8 text-slate-600" th:text="${content.experienceDescription}">
+                    Practical roles, mentoring, internships, and hands-on work that show how I learn, communicate, and solve problems.
                 </p>
             </div>
-            <div class="card spotlight-card p-8" data-spotlight>
-                <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                        <p class="text-sm font-bold uppercase tracking-[0.22em] text-indigo-600">Coding Instructor</p>
-                        <h3 class="mt-3 text-3xl font-black text-slate-950">Sai Saritha Computer Technology</h3>
+
+            <div th:if="${#lists.isEmpty(experiences)}" class="card mt-12 p-10 text-center">
+                <h3 class="text-xl font-black text-slate-950">No experience added yet</h3>
+                <p class="mt-3 text-slate-600">Experience entries can be added from the admin dashboard.</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(experiences)}" class="mt-14 grid gap-6 lg:grid-cols-2">
+                <article th:each="experience : ${experiences}" class="card spotlight-card reveal p-8" data-reveal data-spotlight>
+                    <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+                        <div>
+                            <p class="text-sm font-bold uppercase tracking-[0.22em] text-indigo-600" th:text="${experience.experienceType}">Teaching Experience</p>
+                            <h3 class="mt-3 text-3xl font-black text-slate-950" th:text="${experience.role}">Coding Instructor</h3>
+                            <p class="mt-2 text-lg font-bold text-slate-700" th:text="${experience.organization}">Sai Saritha Computer Technology</p>
+                            <p th:if="${experience.location}" class="mt-1 text-sm font-semibold text-slate-500" th:text="${experience.location}">Hyderabad</p>
+                        </div>
+                        <div class="rounded-full bg-indigo-50 px-4 py-2 text-sm font-bold text-indigo-700" th:text="${experience.period}">Current</div>
                     </div>
-                    <div class="rounded-full bg-indigo-50 px-4 py-2 text-sm font-bold text-indigo-700">30+ students mentored</div>
-                </div>
-                <div class="mt-8 grid gap-4 md:grid-cols-3">
-                    <div class="rounded-2xl border border-slate-200 p-5">
-                        <h4 class="font-black text-slate-950">Mentorship</h4>
-                        <p class="mt-2 text-sm leading-6 text-slate-600">Guided students through programming fundamentals, structured problem solving, and project-based learning.</p>
-                    </div>
-                    <div class="rounded-2xl border border-slate-200 p-5">
-                        <h4 class="font-black text-slate-950">Curriculum Clarity</h4>
-                        <p class="mt-2 text-sm leading-6 text-slate-600">Explained Java, SQL, and DSA concepts with practical examples and assessment-focused exercises.</p>
-                    </div>
-                    <div class="rounded-2xl border border-slate-200 p-5">
-                        <h4 class="font-black text-slate-950">Outcome Focus</h4>
-                        <p class="mt-2 text-sm leading-6 text-slate-600">Helped learners build confidence, debug independently, and connect clean code with real application behavior.</p>
-                    </div>
-                </div>
+                    <p class="mt-6 leading-7 text-slate-600" th:text="${experience.summary}">Experience summary.</p>
+                    <ul class="mt-6 space-y-3">
+                        <li th:each="highlight : ${experience.highlightsList}" class="flex gap-3 text-sm leading-6 text-slate-600">
+                            <span class="mt-2 h-2 w-2 flex-none rounded-full bg-indigo-600"></span>
+                            <span th:text="${highlight}">Built practical Java learning tasks.</span>
+                        </li>
+                    </ul>
+                </article>
             </div>
         </div>
     </section>
@@ -153,32 +156,31 @@
     <section id="education" class="reveal mx-auto max-w-7xl px-6 py-24 lg:px-8" data-reveal>
         <div class="grid gap-10 lg:grid-cols-2">
             <div class="card spotlight-card p-8" data-spotlight>
-                <span class="section-kicker">Education</span>
+                <span class="section-kicker" th:text="${content.educationKicker}">Education</span>
                 <div class="mt-8 space-y-5">
                     <div class="rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200">
-                        <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">B.Tech - Information Technology</p>
-                        <h3 class="mt-2 text-2xl font-black text-slate-950">Anurag University</h3>
-                        <p class="mt-2 text-slate-600">CGPA: <span class="font-black text-slate-950">8.2</span></p>
+                        <p class="text-sm font-bold uppercase tracking-widest text-indigo-600" th:text="${content.degreeOne}">B.Tech - Information Technology</p>
+                        <h3 class="mt-2 text-2xl font-black text-slate-950" th:text="${content.institutionOne}">Anurag University</h3>
+                        <p class="mt-2 text-slate-600">Score: <span class="font-black text-slate-950" th:text="${content.cgpaOne}">8.2 CGPA</span></p>
                     </div>
                     <div class="rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200">
-                        <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">Diploma - Computer Science Engineering</p>
-                        <h3 class="mt-2 text-2xl font-black text-slate-950">Diploma in CSE</h3>
-                        <p class="mt-2 text-slate-600">CGPA: <span class="font-black text-slate-950">9.4</span></p>
+                        <p class="text-sm font-bold uppercase tracking-widest text-indigo-600" th:text="${content.degreeTwo}">Diploma - Computer Science Engineering</p>
+                        <h3 class="mt-2 text-2xl font-black text-slate-950" th:text="${content.institutionTwo}">Diploma in CSE</h3>
+                        <p class="mt-2 text-slate-600">Score: <span class="font-black text-slate-950" th:text="${content.cgpaTwo}">9.4 CGPA</span></p>
                     </div>
                 </div>
             </div>
             <div class="card spotlight-card p-8" data-spotlight>
-                <span class="section-kicker">Core Skills</span>
-                <h2 class="mt-6 text-4xl font-black tracking-tight text-slate-950">Backend depth with full-stack execution.</h2>
+                <span class="section-kicker" th:text="${content.skillsKicker}">Core Skills</span>
+                <h2 class="mt-6 text-4xl font-black tracking-tight text-slate-950" th:text="${content.skillsHeading}">Backend-ready skills with full-stack execution.</h2>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <span class="rounded-full bg-slate-950 px-5 py-3 text-sm font-bold text-white">Java</span>
-                    <span class="rounded-full bg-indigo-600 px-5 py-3 text-sm font-bold text-white">Spring Boot</span>
-                    <span class="rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-800 ring-1 ring-slate-200">REST APIs</span>
-                    <span class="rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-800 ring-1 ring-slate-200">SQL</span>
-                    <span class="rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-800 ring-1 ring-slate-200">Data Structures &amp; Algorithms</span>
+                    <span th:each="skill, iter : ${skills}"
+                          th:text="${skill}"
+                          th:classappend="${iter.index == 0} ? ' bg-slate-950 text-white' : (${iter.index == 1} ? ' bg-indigo-600 text-white' : ' bg-white text-slate-800 ring-1 ring-slate-200')"
+                          class="rounded-full px-5 py-3 text-sm font-bold">Java</span>
                 </div>
-                <p class="mt-8 leading-7 text-slate-600">
-                    Comfortable across the application lifecycle: data modeling, service-layer design, secure web forms, API thinking, debugging, and deployment readiness.
+                <p class="mt-8 leading-7 text-slate-600" th:text="${content.skillsDescription}">
+                    Comfortable with building CRUD systems, connecting databases, designing service layers, and deploying Java applications to the cloud.
                 </p>
             </div>
         </div>
@@ -189,14 +191,14 @@
             <div class="relative isolate px-8 py-16 text-center sm:px-16 lg:px-24">
                 <div class="absolute inset-0 -z-10 bg-hero-grid bg-[size:44px_44px] opacity-20"></div>
                 <div class="absolute bottom-0 left-1/2 -z-10 h-80 w-80 -translate-x-1/2 animate-pulse-soft rounded-full bg-indigo-600/30 blur-3xl"></div>
-                <span class="inline-flex items-center rounded-full border border-indigo-300/30 bg-indigo-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-indigo-200">Freelance &amp; Collaboration</span>
-                <h2 class="mx-auto mt-7 max-w-3xl text-4xl font-black tracking-tight text-white sm:text-5xl">Need a Java developer who can also explain the logic clearly?</h2>
-                <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-                    I am available for portfolio builds, Spring Boot CRUD systems, REST API work, SQL-backed dashboards, and beginner-friendly Java mentoring.
+                <span class="inline-flex items-center rounded-full border border-indigo-300/30 bg-indigo-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-indigo-200" th:text="${content.ctaKicker}">Career Goals &amp; Collaboration</span>
+                <h2 class="mx-auto mt-7 max-w-3xl text-4xl font-black tracking-tight text-white sm:text-5xl" th:text="${content.ctaHeading}">Ready to contribute to Java full-stack teams and real-world products.</h2>
+                <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300" th:text="${content.ctaDescription}">
+                    I am building my career with a strong focus on Java, Spring Boot, SQL, and clean backend logic.
                 </p>
                 <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-                    <a th:href="${linkedInUrl}" target="_blank" rel="noreferrer" class="btn-primary">Message me on LinkedIn</a>
-                    <a th:href="${githubUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:-translate-y-0.5 hover:bg-indigo-50 focus:outline-none focus:ring-4 focus:ring-indigo-300/30">View Code on GitHub</a>
+                    <a th:href="${content.primaryButtonUrl}" th:text="${content.primaryButtonText}" target="_blank" rel="noreferrer" class="btn-primary">Message me on LinkedIn</a>
+                    <a th:href="${content.secondaryButtonUrl}" th:text="${content.secondaryButtonText}" target="_blank" rel="noreferrer" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:-translate-y-0.5 hover:bg-indigo-50 focus:outline-none focus:ring-4 focus:ring-indigo-300/30">View Code on GitHub</a>
                 </div>
             </div>
         </div>
@@ -205,7 +207,7 @@
 
 <footer class="border-t border-slate-200 bg-white">
     <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-        <p>© <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2026</span> Saikruthi Gorra. Built with Java, Spring Boot, MySQL, Thymeleaf, and Tailwind CSS.</p>
+        <p>© <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2026</span> <span th:text="${content.ownerName}">Saikruthi Gorra</span>. <span th:text="${content.footerText}">Built with Java, Spring Boot, MySQL, Thymeleaf, and Tailwind CSS.</span></p>
         <a th:href="@{/admin}" class="font-bold text-slate-700 transition hover:text-indigo-700">Admin Dashboard</a>
     </div>
 </footer>

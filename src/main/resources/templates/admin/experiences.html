@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Manage Experiences | Saikruthi Gorra Admin</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css">
+</head>
+<body class="admin-shell">
+<header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <a th:href="@{/admin/projects}" class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600 text-sm font-black text-white shadow-glow">SG</span>
+            <div>
+                <p class="text-sm font-black text-slate-950">Portfolio Admin</p>
+                <p class="text-xs font-semibold text-slate-500">Experience CRUD Dashboard</p>
+            </div>
+        </a>
+        <div class="flex flex-wrap items-center gap-3">
+            <a th:href="@{/admin/content}" class="btn-secondary px-5 py-2.5">Website Content</a>
+            <a th:href="@{/admin/projects}" class="btn-secondary px-5 py-2.5">Projects</a>
+            <a th:href="@{/}" target="_blank" rel="noreferrer" class="btn-secondary px-5 py-2.5">View Site</a>
+            <form th:action="@{/logout}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" class="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">Logout</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main class="mx-auto max-w-7xl px-6 py-10 lg:px-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <p class="section-kicker">Admin</p>
+            <h1 class="mt-5 text-4xl font-black tracking-tight text-slate-950">Manage experiences</h1>
+            <p class="mt-3 max-w-2xl text-slate-600">Add internships, teaching work, freelancing, campus roles, training, certifications with practical work, or any professional experience that should appear on your portfolio.</p>
+        </div>
+        <a th:href="@{/admin/experiences/new}" class="btn-primary">+ Add Experience</a>
+    </div>
+
+    <div th:if="${successMessage}" class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-700" th:text="${successMessage}">
+        Experience saved.
+    </div>
+
+    <section class="card mt-8 overflow-hidden">
+        <div th:if="${#lists.isEmpty(experiences)}" class="p-10 text-center">
+            <h2 class="text-2xl font-black text-slate-950">No experiences found</h2>
+            <p class="mt-3 text-slate-600">Add your first career experience to make the portfolio more complete.</p>
+            <a th:href="@{/admin/experiences/new}" class="btn-primary mt-6">Add experience</a>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(experiences)}" class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                <tr>
+                    <th scope="col" class="admin-table-th">Order</th>
+                    <th scope="col" class="admin-table-th">Role</th>
+                    <th scope="col" class="admin-table-th">Type / Period</th>
+                    <th scope="col" class="admin-table-th">Summary</th>
+                    <th scope="col" class="admin-table-th">Actions</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                <tr th:each="experience : ${experiences}" class="transition hover:bg-slate-50">
+                    <td class="admin-table-td font-black text-indigo-700" th:text="${experience.displayOrder}">1</td>
+                    <td class="admin-table-td">
+                        <div class="font-black text-slate-950" th:text="${experience.role}">Coding Instructor</div>
+                        <div class="mt-1 text-xs font-bold text-slate-500" th:text="${experience.organization}">Company</div>
+                        <div th:if="${experience.location}" class="mt-1 text-xs text-slate-500" th:text="${experience.location}">Location</div>
+                    </td>
+                    <td class="admin-table-td">
+                        <div class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-black text-indigo-700" th:text="${experience.experienceType}">Teaching</div>
+                        <div class="mt-2 text-xs font-bold text-slate-500" th:text="${experience.period}">2026</div>
+                    </td>
+                    <td class="admin-table-td max-w-md">
+                        <p class="line-clamp-3" th:text="${experience.summary}">Summary</p>
+                    </td>
+                    <td class="admin-table-td">
+                        <div class="flex flex-wrap gap-2">
+                            <a th:href="@{/admin/experiences/{id}/edit(id=${experience.id})}" class="rounded-full bg-indigo-50 px-4 py-2 text-xs font-black text-indigo-700 transition hover:bg-indigo-100">Edit</a>
+                            <form th:action="@{/admin/experiences/{id}/delete(id=${experience.id})}" method="post">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button type="submit" class="rounded-full bg-rose-50 px-4 py-2 text-xs font-black text-rose-700 transition hover:bg-rose-100">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

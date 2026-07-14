@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Edit Website Content | Saikruthi Gorra Admin</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css">
+</head>
+<body class="admin-shell">
+<header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <a th:href="@{/admin/projects}" class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600 text-sm font-black text-white shadow-glow">SG</span>
+            <div>
+                <p class="text-sm font-black text-slate-950">Portfolio Admin</p>
+                <p class="text-xs font-semibold text-slate-500">Editable Website Content</p>
+            </div>
+        </a>
+        <div class="flex flex-wrap items-center gap-3">
+            <a th:href="@{/}" target="_blank" rel="noreferrer" class="btn-secondary px-5 py-2.5">View Site</a>
+            <a th:href="@{/admin/projects}" class="btn-secondary px-5 py-2.5">Projects</a>
+            <a th:href="@{/admin/experiences}" class="btn-secondary px-5 py-2.5">Experiences</a>
+            <form th:action="@{/logout}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" class="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">Logout</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main class="mx-auto max-w-5xl px-6 py-10 lg:px-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <p class="section-kicker">Website CMS</p>
+            <h1 class="mt-5 text-4xl font-black tracking-tight text-slate-950">Edit portfolio content</h1>
+            <p class="mt-3 max-w-3xl text-slate-600">Update home page text, career headline, profile snapshot, experience, education, skills, CTA buttons, and footer anytime without changing code.</p>
+        </div>
+    </div>
+
+    <div th:if="${successMessage}" class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-700" th:text="${successMessage}">
+        Website content updated.
+    </div>
+
+    <section class="card mt-8 p-8">
+        <form th:action="@{/admin/content}" th:object="${content}" method="post" class="space-y-10">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <input type="hidden" th:field="*{id}">
+
+            <div th:if="${#fields.hasAnyErrors()}" class="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm font-semibold text-rose-700">
+                <p class="font-black">Please fix these issues:</p>
+                <ul class="mt-2 list-inside list-disc space-y-1">
+                    <li th:each="err : ${#fields.allErrors()}" th:text="${err}">Validation error</li>
+                </ul>
+            </div>
+
+            <section>
+                <h2 class="text-2xl font-black text-slate-950">Identity &amp; Hero</h2>
+                <div class="mt-5 grid gap-5 md:grid-cols-2">
+                    <div>
+                        <label class="admin-label" for="ownerName">Name</label>
+                        <input id="ownerName" type="text" th:field="*{ownerName}" class="admin-input" required>
+                    </div>
+                    <div>
+                        <label class="admin-label" for="ownerInitials">Initials</label>
+                        <input id="ownerInitials" type="text" th:field="*{ownerInitials}" class="admin-input" required maxlength="8">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="admin-label" for="heroBadge">Hero Badge / Role</label>
+                        <input id="heroBadge" type="text" th:field="*{heroBadge}" class="admin-input" required>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="admin-label" for="heroHeading">Hero Heading</label>
+                        <textarea id="heroHeading" th:field="*{heroHeading}" rows="2" class="admin-input" required></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="admin-label" for="heroDescription">Hero Description</label>
+                        <textarea id="heroDescription" th:field="*{heroDescription}" rows="5" class="admin-input" required></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-black text-slate-950">Buttons &amp; Links</h2>
+                <div class="mt-5 grid gap-5 md:grid-cols-2">
+                    <div>
+                        <label class="admin-label" for="primaryButtonText">Primary Button Text</label>
+                        <input id="primaryButtonText" type="text" th:field="*{primaryButtonText}" class="admin-input" required>
+                    </div>
+                    <div>
+                        <label class="admin-label" for="primaryButtonUrl">Primary Button URL</label>
+                        <input id="primaryButtonUrl" type="url" th:field="*{primaryButtonUrl}" class="admin-input" required>
+                    </div>
+                    <div>
+                        <label class="admin-label" for="secondaryButtonText">Secondary Button Text</label>
+                        <input id="secondaryButtonText" type="text" th:field="*{secondaryButtonText}" class="admin-input" required>
+                    </div>
+                    <div>
+                        <label class="admin-label" for="secondaryButtonUrl">Secondary Button URL</label>
+                        <input id="secondaryButtonUrl" type="url" th:field="*{secondaryButtonUrl}" class="admin-input" required>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-black text-slate-950">Career Snapshot Card</h2>
+                <div class="mt-5 grid gap-5 md:grid-cols-2">
+                    <div><label class="admin-label" for="snapshotLabel">Snapshot Label</label><input id="snapshotLabel" type="text" th:field="*{snapshotLabel}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="snapshotTitle">Snapshot Title</label><input id="snapshotTitle" type="text" th:field="*{snapshotTitle}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="snapshotBadge">Snapshot Badge</label><input id="snapshotBadge" type="text" th:field="*{snapshotBadge}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="primaryFocusLabel">Focus Label</label><input id="primaryFocusLabel" type="text" th:field="*{primaryFocusLabel}" class="admin-input" required></div>
+                    <div class="md:col-span-2"><label class="admin-label" for="primaryFocusText">Focus Text</label><input id="primaryFocusText" type="text" th:field="*{primaryFocusText}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="metricOneValue">Metric 1 Value</label><input id="metricOneValue" type="text" th:field="*{metricOneValue}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="metricOneLabel">Metric 1 Label</label><input id="metricOneLabel" type="text" th:field="*{metricOneLabel}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="metricTwoValue">Metric 2 Value</label><input id="metricTwoValue" type="text" th:field="*{metricTwoValue}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="metricTwoLabel">Metric 2 Label</label><input id="metricTwoLabel" type="text" th:field="*{metricTwoLabel}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="builderMindsetTitle">Dark Card Title</label><input id="builderMindsetTitle" type="text" th:field="*{builderMindsetTitle}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="builderMindsetDescription">Dark Card Description</label><textarea id="builderMindsetDescription" th:field="*{builderMindsetDescription}" rows="3" class="admin-input" required></textarea></div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-black text-slate-950">Projects Section Intro</h2>
+                <div class="mt-5 grid gap-5">
+                    <div><label class="admin-label" for="projectsKicker">Projects Kicker</label><input id="projectsKicker" type="text" th:field="*{projectsKicker}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="projectsHeading">Projects Heading</label><input id="projectsHeading" type="text" th:field="*{projectsHeading}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="projectsDescription">Projects Description</label><textarea id="projectsDescription" th:field="*{projectsDescription}" rows="4" class="admin-input" required></textarea></div>
+                </div>
+                <p class="mt-3 text-sm text-slate-500">Individual projects are managed from the Projects dashboard.</p>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-black text-slate-950">Experience Section Intro</h2>
+                <p class="mt-2 text-sm font-semibold text-slate-500">Use this area only for the heading/description above your experience cards. Add, edit, or delete actual experience entries from the Experiences dashboard.</p>
+                <div class="mt-5 grid gap-5 md:grid-cols-2">
+                    <div><label class="admin-label" for="experienceKicker">Experience Kicker</label><input id="experienceKicker" type="text" th:field="*{experienceKicker}" class="admin-input" required></div>
+                    <div class="md:col-span-2"><label class="admin-label" for="experienceHeading">Experience Heading</label><input id="experienceHeading" type="text" th:field="*{experienceHeading}" class="admin-input" required></div>
+                    <div class="md:col-span-2"><label class="admin-label" for="experienceDescription">Experience Description</label><textarea id="experienceDescription" th:field="*{experienceDescription}" rows="3" class="admin-input" required></textarea></div>
+                </div>
+                <input type="hidden" th:field="*{jobRole}">
+                <input type="hidden" th:field="*{companyName}">
+                <input type="hidden" th:field="*{experienceMetric}">
+                <input type="hidden" th:field="*{mentorshipTitle}">
+                <input type="hidden" th:field="*{mentorshipDescription}">
+                <input type="hidden" th:field="*{curriculumTitle}">
+                <input type="hidden" th:field="*{curriculumDescription}">
+                <input type="hidden" th:field="*{outcomeTitle}">
+                <input type="hidden" th:field="*{outcomeDescription}">
+                <div class="mt-5">
+                    <a th:href="@{/admin/experiences}" class="btn-secondary">Manage experience entries</a>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-black text-slate-950">Education &amp; Skills</h2>
+                <div class="mt-5 grid gap-5 md:grid-cols-2">
+                    <div><label class="admin-label" for="educationKicker">Education Kicker</label><input id="educationKicker" type="text" th:field="*{educationKicker}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="degreeOne">Degree 1</label><input id="degreeOne" type="text" th:field="*{degreeOne}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="institutionOne">Institution 1</label><input id="institutionOne" type="text" th:field="*{institutionOne}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="cgpaOne">Score 1</label><input id="cgpaOne" type="text" th:field="*{cgpaOne}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="degreeTwo">Degree 2</label><input id="degreeTwo" type="text" th:field="*{degreeTwo}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="institutionTwo">Institution 2</label><input id="institutionTwo" type="text" th:field="*{institutionTwo}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="cgpaTwo">Score 2</label><input id="cgpaTwo" type="text" th:field="*{cgpaTwo}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="skillsKicker">Skills Kicker</label><input id="skillsKicker" type="text" th:field="*{skillsKicker}" class="admin-input" required></div>
+                    <div class="md:col-span-2"><label class="admin-label" for="skillsHeading">Skills Heading</label><input id="skillsHeading" type="text" th:field="*{skillsHeading}" class="admin-input" required></div>
+                    <div class="md:col-span-2"><label class="admin-label" for="skillsCsv">Skills List</label><input id="skillsCsv" type="text" th:field="*{skillsCsv}" class="admin-input" required><p class="mt-2 text-xs font-semibold text-slate-500">Separate skills with commas. Example: Java, Spring Boot, REST APIs, SQL</p></div>
+                    <div class="md:col-span-2"><label class="admin-label" for="skillsDescription">Skills Description</label><textarea id="skillsDescription" th:field="*{skillsDescription}" rows="4" class="admin-input" required></textarea></div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-black text-slate-950">Final CTA &amp; Footer</h2>
+                <div class="mt-5 grid gap-5">
+                    <div><label class="admin-label" for="ctaKicker">CTA Kicker</label><input id="ctaKicker" type="text" th:field="*{ctaKicker}" class="admin-input" required></div>
+                    <div><label class="admin-label" for="ctaHeading">CTA Heading</label><textarea id="ctaHeading" th:field="*{ctaHeading}" rows="2" class="admin-input" required></textarea></div>
+                    <div><label class="admin-label" for="ctaDescription">CTA Description</label><textarea id="ctaDescription" th:field="*{ctaDescription}" rows="4" class="admin-input" required></textarea></div>
+                    <div><label class="admin-label" for="footerText">Footer Text</label><textarea id="footerText" th:field="*{footerText}" rows="3" class="admin-input" required></textarea></div>
+                </div>
+            </section>
+
+            <div class="sticky bottom-4 z-10 flex flex-col-reverse gap-3 rounded-3xl border border-slate-200 bg-white/95 p-4 shadow-soft backdrop-blur sm:flex-row sm:justify-end">
+                <a th:href="@{/admin/projects}" class="btn-secondary">Back to projects</a>
+                <button type="submit" class="btn-primary">Save website content</button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>
